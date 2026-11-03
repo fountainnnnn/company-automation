@@ -7,11 +7,12 @@ Usage:
   python tg_update.py cb  <chat_id> <callback_data> [message_id]
 
 Hits the REAL deployed function with the REAL webhook secret -> real DB writes.
+Set TG_WEBHOOK_SECRET to the `telegram_webhook_secret` row in `app_secrets`.
 """
-import json, sys, time, urllib.request
+import json, os, sys, time, urllib.request
 
 FN_URL = "https://odsofzzjniafttbdhtye.supabase.co/functions/v1/telegram-webhook"
-SECRET = "PY4ohLP6xGPVd1fHVL68twANnRJqsIaN"
+SECRET = os.environ.get("TG_WEBHOOK_SECRET") or sys.exit("Set TG_WEBHOOK_SECRET (app_secrets.telegram_webhook_secret).")
 
 _uid = int(time.time())
 
